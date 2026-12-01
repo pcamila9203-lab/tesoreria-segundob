@@ -1,0 +1,495 @@
+--
+-- PostgreSQL database dump
+--
+
+\restrict jiicQ88Cx14HLc28AKgCNuDPS75bdguXhhgCNgeK5Ik8I23HS2yddgAgkt1hHeg
+
+-- Dumped from database version 18.6
+-- Dumped by pg_dump version 18.6
+
+-- Started on 2026-11-27 11:08:42
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 224 (class 1259 OID 16417)
+-- Name: alumnos; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.alumnos (
+    alumno_id integer NOT NULL,
+    nombre character varying(100) NOT NULL
+);
+
+
+ALTER TABLE public.alumnos OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 16416)
+-- Name: alumnos_alumno_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.alumnos_alumno_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.alumnos_alumno_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5052 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: alumnos_alumno_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.alumnos_alumno_id_seq OWNED BY public.alumnos.alumno_id;
+
+
+--
+-- TOC entry 226 (class 1259 OID 16462)
+-- Name: cuotas; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.cuotas (
+    cuota_id integer NOT NULL,
+    alumno_id integer NOT NULL,
+    mes integer NOT NULL,
+    monto integer DEFAULT 10000 NOT NULL,
+    pagado boolean DEFAULT false NOT NULL,
+    CONSTRAINT cuotas_mes_check CHECK (((mes >= 3) AND (mes <= 12)))
+);
+
+
+ALTER TABLE public.cuotas OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 16461)
+-- Name: cuotas_cuota_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.cuotas_cuota_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.cuotas_cuota_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5053 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: cuotas_cuota_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.cuotas_cuota_id_seq OWNED BY public.cuotas.cuota_id;
+
+
+--
+-- TOC entry 220 (class 1259 OID 16388)
+-- Name: demo_categorias; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.demo_categorias (
+    categoria_id integer NOT NULL,
+    nombre character varying(80) NOT NULL
+);
+
+
+ALTER TABLE public.demo_categorias OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 16387)
+-- Name: demo_categorias_categoria_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.demo_categorias_categoria_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.demo_categorias_categoria_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5054 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: demo_categorias_categoria_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.demo_categorias_categoria_id_seq OWNED BY public.demo_categorias.categoria_id;
+
+
+--
+-- TOC entry 222 (class 1259 OID 16397)
+-- Name: demo_productos; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.demo_productos (
+    producto_id integer NOT NULL,
+    nombre character varying(120) NOT NULL,
+    descripcion text,
+    precio numeric(10,2) NOT NULL,
+    categoria_id integer NOT NULL
+);
+
+
+ALTER TABLE public.demo_productos OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 16396)
+-- Name: demo_productos_producto_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.demo_productos_producto_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.demo_productos_producto_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5055 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: demo_productos_producto_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.demo_productos_producto_id_seq OWNED BY public.demo_productos.producto_id;
+
+
+--
+-- TOC entry 4873 (class 2604 OID 16420)
+-- Name: alumnos alumno_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.alumnos ALTER COLUMN alumno_id SET DEFAULT nextval('public.alumnos_alumno_id_seq'::regclass);
+
+
+--
+-- TOC entry 4874 (class 2604 OID 16465)
+-- Name: cuotas cuota_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cuotas ALTER COLUMN cuota_id SET DEFAULT nextval('public.cuotas_cuota_id_seq'::regclass);
+
+
+--
+-- TOC entry 4871 (class 2604 OID 16391)
+-- Name: demo_categorias categoria_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.demo_categorias ALTER COLUMN categoria_id SET DEFAULT nextval('public.demo_categorias_categoria_id_seq'::regclass);
+
+
+--
+-- TOC entry 4872 (class 2604 OID 16400)
+-- Name: demo_productos producto_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.demo_productos ALTER COLUMN producto_id SET DEFAULT nextval('public.demo_productos_producto_id_seq'::regclass);
+
+
+--
+-- TOC entry 5044 (class 0 OID 16417)
+-- Dependencies: 224
+-- Data for Name: alumnos; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.alumnos (alumno_id, nombre) FROM stdin;
+1	Isidora Aguirre
+2	Maite Fernandez
+3	Mia Fernandez
+4	Rafaela Galdames
+5	Franco Lopez
+6	Evan Matteo
+7	Antonia Moraga
+8	Lucas Nuñez
+9	Martin Reyes
+10	Alanis Yaver
+\.
+
+
+--
+-- TOC entry 5046 (class 0 OID 16462)
+-- Dependencies: 226
+-- Data for Name: cuotas; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.cuotas (cuota_id, alumno_id, mes, monto, pagado) FROM stdin;
+1	1	3	10000	f
+2	2	3	10000	f
+3	3	3	10000	f
+4	4	3	10000	f
+6	6	3	10000	f
+7	7	3	10000	f
+8	8	3	10000	f
+9	9	3	10000	f
+10	10	3	10000	f
+11	1	4	10000	f
+12	2	4	10000	f
+13	3	4	10000	f
+14	4	4	10000	f
+16	6	4	10000	f
+17	7	4	10000	f
+18	8	4	10000	f
+19	9	4	10000	f
+20	10	4	10000	f
+21	1	5	10000	f
+22	2	5	10000	f
+23	3	5	10000	f
+24	4	5	10000	f
+25	5	5	10000	f
+26	6	5	10000	f
+27	7	5	10000	f
+28	8	5	10000	f
+29	9	5	10000	f
+30	10	5	10000	f
+31	1	6	10000	f
+32	2	6	10000	f
+33	3	6	10000	f
+34	4	6	10000	f
+35	5	6	10000	f
+36	6	6	10000	f
+37	7	6	10000	f
+38	8	6	10000	f
+39	9	6	10000	f
+40	10	6	10000	f
+41	1	7	10000	f
+42	2	7	10000	f
+43	3	7	10000	f
+44	4	7	10000	f
+45	5	7	10000	f
+46	6	7	10000	f
+47	7	7	10000	f
+48	8	7	10000	f
+49	9	7	10000	f
+50	10	7	10000	f
+51	1	8	10000	f
+52	2	8	10000	f
+53	3	8	10000	f
+54	4	8	10000	f
+55	5	8	10000	f
+56	6	8	10000	f
+57	7	8	10000	f
+58	8	8	10000	f
+59	9	8	10000	f
+60	10	8	10000	f
+61	1	9	10000	f
+62	2	9	10000	f
+63	3	9	10000	f
+64	4	9	10000	f
+65	5	9	10000	f
+66	6	9	10000	f
+67	7	9	10000	f
+68	8	9	10000	f
+69	9	9	10000	f
+70	10	9	10000	f
+71	1	10	10000	f
+72	2	10	10000	f
+73	3	10	10000	f
+74	4	10	10000	f
+75	5	10	10000	f
+76	6	10	10000	f
+77	7	10	10000	f
+78	8	10	10000	f
+79	9	10	10000	f
+80	10	10	10000	f
+81	1	11	10000	f
+82	2	11	10000	f
+83	3	11	10000	f
+84	4	11	10000	f
+85	5	11	10000	f
+86	6	11	10000	f
+87	7	11	10000	f
+88	8	11	10000	f
+89	9	11	10000	f
+90	10	11	10000	f
+91	1	12	10000	f
+92	2	12	10000	f
+93	3	12	10000	f
+94	4	12	10000	f
+95	5	12	10000	f
+96	6	12	10000	f
+97	7	12	10000	f
+98	8	12	10000	f
+99	9	12	10000	f
+100	10	12	10000	f
+5	5	3	10000	t
+15	5	4	10000	t
+\.
+
+
+--
+-- TOC entry 5040 (class 0 OID 16388)
+-- Dependencies: 220
+-- Data for Name: demo_categorias; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.demo_categorias (categoria_id, nombre) FROM stdin;
+1	Cafetería
+2	Pastelería
+3	Bebidas
+\.
+
+
+--
+-- TOC entry 5042 (class 0 OID 16397)
+-- Dependencies: 222
+-- Data for Name: demo_productos; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.demo_productos (producto_id, nombre, descripcion, precio, categoria_id) FROM stdin;
+1	Café americano	Café preparado en máquina	1800.00	1
+2	Café latte	Café con leche	2500.00	1
+3	Capuccino	Café espresso con espuma	2800.00	1
+4	Té negro	Té en taza	1500.00	3
+5	Jugo de naranja	Jugo natural	2200.00	3
+6	Brownie	Porción de brownie de chocolate	2300.00	2
+7	Torta de chocolate	Porción de torta	3200.00	2
+8	Galleta avena	Galleta artesanal	1200.00	2
+\.
+
+
+--
+-- TOC entry 5056 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: alumnos_alumno_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.alumnos_alumno_id_seq', 100, true);
+
+
+--
+-- TOC entry 5057 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: cuotas_cuota_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.cuotas_cuota_id_seq', 1000, true);
+
+
+--
+-- TOC entry 5058 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: demo_categorias_categoria_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.demo_categorias_categoria_id_seq', 3, true);
+
+
+--
+-- TOC entry 5059 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: demo_productos_producto_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.demo_productos_producto_id_seq', 8, true);
+
+
+--
+-- TOC entry 4883 (class 2606 OID 16426)
+-- Name: alumnos alumnos_nombre_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.alumnos
+    ADD CONSTRAINT alumnos_nombre_key UNIQUE (nombre);
+
+
+--
+-- TOC entry 4885 (class 2606 OID 16424)
+-- Name: alumnos alumnos_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.alumnos
+    ADD CONSTRAINT alumnos_pkey PRIMARY KEY (alumno_id);
+
+
+--
+-- TOC entry 4887 (class 2606 OID 16477)
+-- Name: cuotas cuotas_alumno_id_mes_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cuotas
+    ADD CONSTRAINT cuotas_alumno_id_mes_key UNIQUE (alumno_id, mes);
+
+
+--
+-- TOC entry 4889 (class 2606 OID 16475)
+-- Name: cuotas cuotas_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cuotas
+    ADD CONSTRAINT cuotas_pkey PRIMARY KEY (cuota_id);
+
+
+--
+-- TOC entry 4879 (class 2606 OID 16395)
+-- Name: demo_categorias demo_categorias_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.demo_categorias
+    ADD CONSTRAINT demo_categorias_pkey PRIMARY KEY (categoria_id);
+
+
+--
+-- TOC entry 4881 (class 2606 OID 16408)
+-- Name: demo_productos demo_productos_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.demo_productos
+    ADD CONSTRAINT demo_productos_pkey PRIMARY KEY (producto_id);
+
+
+--
+-- TOC entry 4891 (class 2606 OID 16478)
+-- Name: cuotas cuotas_alumno_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.cuotas
+    ADD CONSTRAINT cuotas_alumno_id_fkey FOREIGN KEY (alumno_id) REFERENCES public.alumnos(alumno_id);
+
+
+--
+-- TOC entry 4890 (class 2606 OID 16409)
+-- Name: demo_productos fk_demo_categoria; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.demo_productos
+    ADD CONSTRAINT fk_demo_categoria FOREIGN KEY (categoria_id) REFERENCES public.demo_categorias(categoria_id);
+
+
+-- Completed on 2026-11-27 11:08:43
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict jiicQ88Cx14HLc28AKgCNuDPS75bdguXhhgCNgeK5Ik8I23HS2yddgAgkt1hHeg
+
